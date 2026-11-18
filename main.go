@@ -37,6 +37,18 @@ func statusLabel(status string) string {
 		return "Không xác định"
 	}
 }
+
+func filterPrices(prices []int64, min int64) []int64 {
+	result := make([]int64, 0, len(prices))
+	for _, p := range prices {
+		if p >= min {
+			result = append(result, p)
+		}
+
+	}
+	return result
+}
+
 func main() {
 	// Buổi 2: Khai báo biến và hằng số
 	// var price int64 = 5_000_000
@@ -67,5 +79,17 @@ func main() {
 		fmt.Println("Giá hoặc số lượng không hợp lệ")
 	}
 
+	shippingFee, ok := shipping(total, true)
 	fmt.Println("Trạng thái:", statusLabel("pending"))
+	fmt.Println("Phí vận chuyển:", shippingFee, "đồng")
+
+	prices := []int64{50, 100, 150}
+	filtered := filterPrices(prices, 100)
+	fmt.Println("Kết quả lọc:", filtered)
+
+	if len(filtered) > 0 {
+		filtered[0] = 999
+	}
+	fmt.Println("Kết quả sau khi sửa:", filtered)
+	fmt.Println("Input sau khi sửa:", prices)
 }
